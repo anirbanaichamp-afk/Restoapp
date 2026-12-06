@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fc8019">
+    <title>RestoApp — Good food, delivered happy</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="RestoApp home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span class="brand-name">resto<span>app</span></span>
+      </a>
+      <div class="location"><span>RESTAURANT LOCATION</span><strong>📍 Kolkata, West Bengal</strong></div>
+      <nav class="nav-actions" aria-label="Main navigation">
+        <a class="nav-link" href="#menu">Explore menu</a>
+        <button class="cart-btn" id="open-cart" type="button" aria-label="Open shopping cart">
+          🛒 Cart <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <section class="hero-wrap" aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">✦ GOOD FOOD, GOOD MOOD</span>
+          <h1 id="hero-title">Your cravings.<br><em>Our kitchen.</em></h1>
+          <p>Discover Kolkata favorites, explore a menu made for every mood, and find your next meal in just a few taps.</p>
+          <form class="hero-search" id="search-form" role="search">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="menu-search" type="search" placeholder="Search biryani, paneer, noodles..." aria-label="Search the menu">
+            <button type="submit">Search</button>
+          </form>
+          <div class="hero-meta">
+            <span>🍽️ 50 sample dishes</span>
+            <span>🥗 Veg &amp; non-veg</span>
+            <span>₹ INR pricing</span>
+          </div>
+        </div>
+        <div class="hero-photo" data-fallback-icon="🍛">
+          <img data-fallback src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=1100&amp;auto=format&amp;fit=crop&amp;q=90" alt="Representative biryani photo">
+          <div class="rating-pill"><span aria-hidden="true">🍛</span><span><strong>50 menu items</strong><small>Across 8 categories</small></span></div>
+          <div class="floating-card">
+            <span class="float-icon" aria-hidden="true">🍽️</span>
+            <span><strong>Something delicious</strong><small>Browse Kolkata's sample menu</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section class="section" aria-labelledby="category-title">
+        <div class="section-head">
+          <div>
+            <h2 id="category-title">What are you craving?</h2>
+            <p class="section-sub">A little something for every appetite</p>
+          </div>
+        </div>
+        <div class="categories" id="categories" aria-label="Filter menu by category"></div>
+      </section>
+
+      <section class="section" id="menu" aria-labelledby="menu-title">
+        <div class="toolbar">
+          <div>
+            <h2 id="menu-title">Explore our menu</h2>
+            <p class="section-sub" id="result-text" aria-live="polite">Fresh picks, just for you</p>
+          </div>
+          <div class="filters" id="food-filters" aria-label="Filter menu items">
+            <button class="filter active" type="button" data-filter="All" aria-pressed="true">All items</button>
+            <button class="filter" type="button" data-filter="Veg" aria-pressed="false">🟢 Veg</button>
+            <button class="filter" type="button" data-filter="Non-Veg" aria-pressed="false">🔴 Non-Veg</button>
+            <button class="filter" type="button" data-filter="Popular" aria-pressed="false">⭐ Popular</button>
+          </div>
+        </div>
+        <div class="menu-grid" id="menu-grid"></div>
+      </section>
+
+      <section class="info-strip" aria-label="About the menu">
+        <div class="info-item"><span class="info-icon" aria-hidden="true">🍲</span><span><strong>A menu for every mood</strong><small>Indian classics and more</small></span></div>
+        <div class="info-item"><span class="info-icon" aria-hidden="true">🛵</span><span><strong>Simple ordering experience</strong><small>Choose favourites and add to cart</small></span></div>
+        <div class="info-item"><span class="info-icon" aria-hidden="true">💚</span><span><strong>Veg-friendly choices</strong><small>Easy-to-spot food preferences</small></span></div>
+      </section>
+
+      <p class="disclaimer">Demo website for RestoApp. Menu prices are illustrative sample prices, not verified restaurant prices. Food photographs are representative and may not show the exact dish served. Confirm menu, prices, availability, image suitability and delivery details before going live.</p>
+
+      <section class="restaurant-details" aria-label="Restaurant details">
+        <div><strong>RestoApp Demo Restaurant</strong>Multi-cuisine Indian restaurant<br>Kolkata, West Bengal, India</div>
+        <div><strong>Restaurant information</strong>Sample digital menu · Online ordering demo<br>Hours and delivery coverage to be configured</div>
+        <div><strong>Need help?</strong>Contact details can be added by the restaurant admin.</div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>© <span id="current-year"></span> RestoApp Demo Restaurant. All rights reserved.</span>
+        <span>Made with ♥ for food lovers</span>
+      </div>
+    </footer>
+
+    <div class="cart-overlay" id="cart-overlay" hidden></div>
+    <aside class="cart-panel" id="cart-panel" aria-label="Shopping cart" aria-hidden="true" inert>
+      <div class="cart-head">
+        <h2>Your cart <span aria-hidden="true">🛒</span></h2>
+        <button class="close-cart" id="close-cart" type="button" aria-label="Close cart">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-footer" id="cart-footer"></div>
+    </aside>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
